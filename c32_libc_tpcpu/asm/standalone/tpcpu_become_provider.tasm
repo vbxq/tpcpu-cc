@@ -1,0 +1,6 @@
+// unsigned int tpcpu_become_provider(unsigned int service_id)
+// Standalone stub: no service providers, always returns 0.
+// ABI: 1-param non-void -> return slot at bprel(-12).
+tpcpu_become_provider:
+    0 (-12) bprel mwrite32
+    ret

@@ -1,0 +1,9 @@
+// int __sys_fnew(const char *path)
+// Phobos: syscall 0x108 touch (create new file, or wipe if present)
+// Returns: 1 on success, 0 on failure.
+// ABI: 1-param non-void -> return slot at bprel(-12).
+__sys_fnew:
+    (-12) bprel mread32
+    0x108 syscall
+    (-12) bprel mwrite32
+    ret

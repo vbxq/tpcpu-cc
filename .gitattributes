@@ -1,0 +1,2 @@
+# TPCPU assembly files - force detectable for linguist
+*.tasm linguist-language=Assembly linguist-vendored=false linguist-detectable

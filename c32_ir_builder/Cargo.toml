@@ -1,0 +1,8 @@
+[package]
+name = "c32_ir_builder"
+version.workspace = true
+edition.workspace = true
+description = "C32 IR builder helpers"
+
+[dependencies]
+c32_ir = { path = "../c32_ir" }

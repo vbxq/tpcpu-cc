@@ -1,0 +1,7 @@
+#include "stdio.h"
+
+int main() {
+    putchar(72);
+    putchar(10);
+    return 0;
+}

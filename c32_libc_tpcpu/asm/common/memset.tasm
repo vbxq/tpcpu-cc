@@ -1,0 +1,40 @@
+// void *memset(void *s, int c, unsigned n)
+// Standalone: zfill for c==0 (fast), byte loop otherwise.
+// Returns s.
+// ABI: 3-param → return slot at bprel(-20) (overlaps param n).
+//   bprel(-12) = s, bprel(-16) = c, bprel(-20) = n / return.
+memset:
+    (-20) bprel mread32
+    memset_trivial jz
+    (-16) bprel mread32
+    memset_generic jnz
+    (-12) bprel mread32
+    (-20) bprel mread32
+    zfill
+    (-12) bprel mread32
+    (-20) bprel mwrite32
+    ret
+memset_generic:
+    (-20) bprel mread32
+memset_loop:
+    dup
+    memset_done jz
+    (-16) bprel mread32
+    (-12) bprel mread32
+    mwrite8
+    (-12) bprel mread32
+    incr
+    (-12) bprel mwrite32
+    decr
+    memset_loop jmp
+memset_done:
+    pop
+    (-12) bprel mread32
+    (-20) bprel mread32
+    isub
+    (-20) bprel mwrite32
+    ret
+memset_trivial:
+    (-12) bprel mread32
+    (-20) bprel mwrite32
+    ret

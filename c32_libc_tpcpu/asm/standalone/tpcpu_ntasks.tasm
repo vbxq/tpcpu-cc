@@ -1,0 +1,6 @@
+// unsigned int tpcpu_ntasks(void)
+// Standalone stub: no process management, always returns 0.
+// ABI: 0-param non-void -> return slot at bprel(-12).
+tpcpu_ntasks:
+    0 (-12) bprel mwrite32
+    ret

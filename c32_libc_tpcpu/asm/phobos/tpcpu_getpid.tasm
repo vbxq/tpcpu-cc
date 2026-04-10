@@ -1,0 +1,7 @@
+// unsigned int tpcpu_getpid(void)
+// Phobos: syscall 0x202 -- get current process ID.
+// ABI: 0-param non-void -> return slot at bprel(-12).
+tpcpu_getpid:
+    0x202 syscall
+    (-12) bprel mwrite32
+    ret

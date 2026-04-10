@@ -1,0 +1,6 @@
+// unsigned int tpcpu_claim_foreground(void)
+// Standalone stub: always succeeds, returns 1.
+// ABI: 0-param non-void -> return slot at bprel(-12).
+tpcpu_claim_foreground:
+    1 (-12) bprel mwrite32
+    ret

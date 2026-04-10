@@ -1,0 +1,5 @@
+[package]
+name = "c32_libc_tpcpu"
+version.workspace = true
+edition.workspace = true
+description = "TPCPU libc symbol implementations (ASM snippets) for tpcpu-cc"

@@ -1,0 +1,9 @@
+// unsigned int tpcpu_pidstat(unsigned int pid)
+// Phobos: syscall 0x205 -- query process status by PID.
+// Returns: status code from kernel.
+// ABI: 1-param non-void -> param at bprel(-12), return slot at bprel(-12).
+tpcpu_pidstat:
+    (-12) bprel mread32
+    0x205 syscall
+    (-12) bprel mwrite32
+    ret

@@ -1,0 +1,8 @@
+// Minimal runtime 6C
+// int putchar(int c)
+putchar:
+    (-12) bprel mread32
+    dup
+    1 swap 0 0 dev_int pop
+    (-12) bprel mwrite32
+    ret

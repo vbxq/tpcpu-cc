@@ -1,0 +1,34 @@
+// int strcmp(const char *a, const char *b)
+// Compares two NUL-terminated strings byte by byte.
+// Returns negative if a < b, zero if equal, positive if a > b.
+// The sign is the difference of the first differing unsigned byte values.
+// Platform-agnostic: mread8 loop.
+// ABI: 2-param non-void -> return slot at bprel(-16) (overlaps param b).
+//   bprel(-12) = a, bprel(-16) = b / return
+strcmp:
+strcmp_loop:
+    (-12) bprel mread32
+    mread8
+    (-16) bprel mread32
+    mread8
+    isub
+    dup
+    strcmp_diff jnz
+    pop
+    (-12) bprel mread32
+    mread8
+    strcmp_nul jz
+    (-12) bprel mread32
+    incr
+    (-12) bprel mwrite32
+    (-16) bprel mread32
+    incr
+    (-16) bprel mwrite32
+    strcmp_loop jmp
+strcmp_nul:
+    0
+    (-16) bprel mwrite32
+    ret
+strcmp_diff:
+    (-16) bprel mwrite32
+    ret

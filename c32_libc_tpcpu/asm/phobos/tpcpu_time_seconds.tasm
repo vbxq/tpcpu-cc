@@ -1,0 +1,7 @@
+// unsigned int tpcpu_time_seconds(void)
+// Phobos: syscall 0x300 -- get time in seconds.
+// ABI: 0-param non-void -> return slot at bprel(-12).
+tpcpu_time_seconds:
+    0x300 syscall
+    (-12) bprel mwrite32
+    ret

@@ -1,0 +1,45 @@
+// __c32__heap_init Initialize the standalone heap allocator.
+//
+// Called by the entry stub before main() when malloc is used.
+// Computes aligned = (heap_start + 3) & ~3 to guarantee 4-byte alignment,
+// then sets up the first free block spanning to (mem_mask - aligned - 16).
+// Header layout matches malloc:
+//   +0:  sz    (4 bytes) -- usable block size
+//   +4:  next  (4 bytes) -- 0
+//   +8:  prev  (4 bytes) -- 0
+//   +12: flags (1 byte)  -- 0
+//   +13..+15: padding (3 bytes, unused)
+//   +16: data starts here  (always 4-byte aligned)
+//
+// No parameters, no return value. ABI: 0-param void function just call/ret.
+__c32__heap_init:
+    // first_free = aligned = (heap_start + 3) & ~3
+    __c32__heap_start 3 iadd (4294967292) bitand
+    __heap_first_free mwrite32
+
+    // Compute sz = mem_mask - aligned - HEADER_SIZE(16)
+    get_mem_mask
+    __c32__heap_start 3 iadd (4294967292) bitand
+    isub
+    16
+    isub
+    // stack: [sz]
+
+    // Write header at aligned:
+    // header.sz = sz  (offset +0)
+    __c32__heap_start 3 iadd (4294967292) bitand
+    mwrite32
+
+    // header.next = 0  (offset +4)
+    0
+    __c32__heap_start 3 iadd (4294967292) bitand 4 iadd mwrite32
+
+    // header.prev = 0  (offset +8)
+    0
+    __c32__heap_start 3 iadd (4294967292) bitand 8 iadd mwrite32
+
+    // header.flags = 0 (offset +12, 1 byte)
+    0
+    __c32__heap_start 3 iadd (4294967292) bitand 12 iadd mwrite8
+
+    ret

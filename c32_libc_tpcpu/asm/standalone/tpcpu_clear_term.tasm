@@ -1,0 +1,4 @@
+// void tpcpu_clear_term(void)
+// Standalone stub: no-op (no terminal to clear).
+tpcpu_clear_term:
+    ret

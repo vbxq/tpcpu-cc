@@ -1,0 +1,10 @@
+[package]
+name = "c32_backend_tpcpu"
+version.workspace = true
+edition.workspace = true
+description = "Minimal real C32 -> TPCPU assembly backend"
+
+[dependencies]
+c32_ir = { path = "../c32_ir" }
+c32_libc_tpcpu = { path = "../c32_libc_tpcpu" }
+

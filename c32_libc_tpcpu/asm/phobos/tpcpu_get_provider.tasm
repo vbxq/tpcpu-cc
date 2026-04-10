@@ -1,0 +1,9 @@
+// unsigned int tpcpu_get_provider(unsigned int service_id)
+// Phobos: syscall 0x403 -- get the PID of a service provider.
+// Returns: provider PID, or 0 if not found.
+// ABI: 1-param non-void -> param at bprel(-12), return slot at bprel(-12).
+tpcpu_get_provider:
+    (-12) bprel mread32
+    0x403 syscall
+    (-12) bprel mwrite32
+    ret

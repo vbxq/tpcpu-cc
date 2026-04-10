@@ -1,0 +1,7 @@
+[package]
+name = "c32_ir_base"
+version.workspace = true
+edition.workspace = true
+description = "C32 IR base types: IDs and core type system"
+
+[dependencies]

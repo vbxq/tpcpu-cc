@@ -1,0 +1,10 @@
+// unsigned int __sys_rmdir(const char *path)
+// Phobos: syscall 0x10B remove directory.
+// Kernel reads path pointer from the user stack.
+// Returns: 1 on success, 0 on failure.
+// ABI: 1-param non-void -> param at bprel(-12), return slot at bprel(-12).
+__sys_rmdir:
+    (-12) bprel mread32
+    0x10B syscall
+    (-12) bprel mwrite32
+    ret

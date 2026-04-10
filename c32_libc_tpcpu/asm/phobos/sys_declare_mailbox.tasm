@@ -1,0 +1,8 @@
+// unsigned int sys_declare_mailbox(kmailbox *m)
+// Phobos: syscall 0x206 declare a mailbox for IPC.
+// Kernel adds u_moff to the user pointer internally.
+__sys_declare_mailbox:
+    (-12) bprel mread32
+    0x206 syscall
+    (-12) bprel mwrite32
+    ret

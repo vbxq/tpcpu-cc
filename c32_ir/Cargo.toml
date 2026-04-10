@@ -1,0 +1,11 @@
+[package]
+name = "c32_ir"
+version.workspace = true
+edition.workspace = true
+description = "C32 IR core model"
+
+[dependencies]
+c32_ir_base = { path = "../c32_ir_base" }
+
+[lib]
+doctest = false

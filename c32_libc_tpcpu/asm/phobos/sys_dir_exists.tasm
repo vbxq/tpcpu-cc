@@ -1,0 +1,10 @@
+// unsigned int __sys_dir_exists(const char *path)
+// Phobos: syscall 0x252 check if directory exists.
+// Kernel reads path pointer from the user stack.
+// Returns: 1 if exists, 0 if not.
+// ABI: 1-param non-void -> param at bprel(-12), return slot at bprel(-12).
+__sys_dir_exists:
+    (-12) bprel mread32
+    0x252 syscall
+    (-12) bprel mwrite32
+    ret

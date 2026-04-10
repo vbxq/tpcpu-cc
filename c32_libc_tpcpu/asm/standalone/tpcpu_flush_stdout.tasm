@@ -1,0 +1,4 @@
+// void tpcpu_flush_stdout(void)
+// Standalone stub: no-op (stdout is unbuffered).
+tpcpu_flush_stdout:
+    ret

@@ -1,0 +1,11 @@
+// unsigned int sys_sendmail(unsigned int pid, void *msgptr, unsigned int msgsz)
+// Phobos: syscall 0x207 send a message to another process.
+// Kernel adds u_moff to the message pointer internally.
+// Kernel pops in order: pid (bottom), msgptr, msgsz (top).
+__sys_sendmail:
+    (-20) bprel mread32
+    (-16) bprel mread32
+    (-12) bprel mread32
+    0x207 syscall
+    (-20) bprel mwrite32
+    ret

@@ -1,0 +1,10 @@
+// unsigned int __sys_mkdir(const char *path)
+// Phobos: syscall 0x106 create directory.
+// Kernel reads path pointer from the user stack.
+// Returns: 1 on success, 0 on failure.
+// ABI: 1-param non-void -> param at bprel(-12), return slot at bprel(-12).
+__sys_mkdir:
+    (-12) bprel mread32
+    0x106 syscall
+    (-12) bprel mwrite32
+    ret

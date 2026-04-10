@@ -1,0 +1,6 @@
+// unsigned int __sys_mkdir(const char *path)
+// Standalone stub: no filesystem, always returns 0.
+// ABI: 1-param non-void -> return slot at bprel(-12).
+__sys_mkdir:
+    0 (-12) bprel mwrite32
+    ret

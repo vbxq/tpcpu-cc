@@ -1,0 +1,25 @@
+// int getchar(void)
+// Phobos user-mode: read one character via syscall 0x102.
+// Spins with ctxswitch until a real character is available.
+// Returns the character code (0-254).  The kernel returns -1
+// (0xFFFFFFFF) when no input is pending; we retry on that.
+// ABI: 0-param non-void -> return slot at bprel(-12).
+getchar:
+__getchar_retry:
+    ctxswitch
+    0x102 syscall
+    // stack: [result]
+    dup
+    (-1)
+    ieq
+    // stack: [result, is_no_input]
+    __getchar_got_char
+    jz
+    // no input: pop the stale result and retry
+    pop
+    __getchar_retry
+    jmp
+__getchar_got_char:
+    // stack: [result] a real character
+    (-12) bprel mwrite32
+    ret

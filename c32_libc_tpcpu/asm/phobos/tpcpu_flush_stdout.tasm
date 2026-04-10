@@ -1,0 +1,6 @@
+// void tpcpu_flush_stdout(void)
+// Phobos: syscall 0x109 -- flush the stdout buffer.
+// ABI: 0-param void -> no stack manipulation needed.
+tpcpu_flush_stdout:
+    0x109 syscall
+    ret

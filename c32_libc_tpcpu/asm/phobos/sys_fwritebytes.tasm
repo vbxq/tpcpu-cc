@@ -1,0 +1,13 @@
+// unsigned __sys_fwritebytes(const char *path, unsigned offset, const void *buf, unsigned size)
+// Phobos: syscall 0x105 -- fwritebytes(byte* fname, offset, byte* buf, bufsz)
+// Kernel pops in order: bufsz (top), buf, offset, path (bottom).
+// Returns: number of bytes written.
+// ABI: 4-param non-void -> return slot at bprel(-24).
+__sys_fwritebytes:
+    (-12) bprel mread32
+    (-16) bprel mread32
+    (-20) bprel mread32
+    (-24) bprel mread32
+    0x105 syscall
+    (-24) bprel mwrite32
+    ret

@@ -1,0 +1,38 @@
+// int memcmp(const void *a, const void *b, unsigned n)
+// Compares n bytes of memory at a and b.
+// Returns negative if a < b, zero if equal, positive if a > b.
+// The sign is the difference of the first differing unsigned byte values.
+// For n == 0, returns 0.
+// Platform-agnostic: mread8 loop.
+// ABI: 3-param non-void -> return slot at bprel(-20) (overlaps param n).
+//   bprel(-12) = a, bprel(-16) = b, bprel(-20) = n / return
+memcmp:
+    (-20) bprel mread32
+    memcmp_zero jz
+memcmp_loop:
+    (-12) bprel mread32
+    mread8
+    (-16) bprel mread32
+    mread8
+    isub
+    dup
+    memcmp_diff jnz
+    pop
+    (-12) bprel mread32
+    incr
+    (-12) bprel mwrite32
+    (-16) bprel mread32
+    incr
+    (-16) bprel mwrite32
+    (-20) bprel mread32
+    decr
+    dup
+    (-20) bprel mwrite32
+    memcmp_loop jnz
+memcmp_zero:
+    0
+    (-20) bprel mwrite32
+    ret
+memcmp_diff:
+    (-20) bprel mwrite32
+    ret

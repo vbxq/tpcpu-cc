@@ -1,0 +1,7 @@
+// unsigned int tpcpu_ntasks(void)
+// Phobos: syscall 0x204 -- get number of running tasks.
+// ABI: 0-param non-void -> return slot at bprel(-12).
+tpcpu_ntasks:
+    0x204 syscall
+    (-12) bprel mwrite32
+    ret

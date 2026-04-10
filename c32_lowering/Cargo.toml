@@ -1,0 +1,12 @@
+[package]
+name = "c32_lowering"
+version.workspace = true
+edition.workspace = true
+description = "C32 lowering: Clang AST to C32 IR"
+
+[dependencies]
+c32_ir = { path = "../c32_ir" }
+c32_ir_base = { path = "../c32_ir_base" }
+c32_frontend_clang = { path = "../c32_frontend_clang" }
+clang-sys = { version = "1.0", features = ["runtime"] }
+thiserror = "1.0"

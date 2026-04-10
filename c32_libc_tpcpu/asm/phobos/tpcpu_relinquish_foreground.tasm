@@ -1,0 +1,8 @@
+// unsigned int tpcpu_relinquish_foreground(void)
+// Phobos: syscall 0x401 -- relinquish foreground (keyboard input).
+// Returns: result code from kernel.
+// ABI: 0-param non-void -> return slot at bprel(-12).
+tpcpu_relinquish_foreground:
+    0x401 syscall
+    (-12) bprel mwrite32
+    ret

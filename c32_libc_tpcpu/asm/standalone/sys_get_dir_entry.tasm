@@ -1,0 +1,6 @@
+// unsigned int __sys_get_dir_entry(const char *path, unsigned idx, char *buf, unsigned bufsz)
+// Standalone stub: no filesystem, always returns 0.
+// ABI: 4-param non-void -> return slot at bprel(-24).
+__sys_get_dir_entry:
+    0 (-24) bprel mwrite32
+    ret

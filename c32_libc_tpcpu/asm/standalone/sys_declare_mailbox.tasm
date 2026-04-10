@@ -1,0 +1,6 @@
+// unsigned int sys_declare_mailbox(kmailbox *m)
+// Standalone stub: no IPC support, always returns 0.
+// ABI: 1-param non-void -> return slot at bprel(-12).
+__sys_declare_mailbox:
+    0 (-12) bprel mwrite32
+    ret

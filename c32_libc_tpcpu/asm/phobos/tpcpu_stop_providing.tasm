@@ -1,0 +1,8 @@
+// unsigned int tpcpu_stop_providing(void)
+// Phobos: syscall 0x405 -- stop providing a service.
+// Returns: result code from kernel.
+// ABI: 0-param non-void -> return slot at bprel(-12).
+tpcpu_stop_providing:
+    0x405 syscall
+    (-12) bprel mwrite32
+    ret

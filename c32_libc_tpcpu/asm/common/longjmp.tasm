@@ -1,0 +1,36 @@
+// void longjmp(jmp_buf env, int val)
+// ABI: 2-param void -> env at bprel(-12), val at bprel(-16).
+// Resumes the saved setjmp call by:
+//   1. normalizing val (0 -> 1)
+//   2. writing it into the original setjmp return slot at resume_stp - 4
+//   3. placing resume_pc at resume_stp so `jmp` can pop it
+//   4. restoring caller sbp and stp, then jumping
+longjmp:
+    (-16) bprel mread32
+    dup
+    not
+    iadd
+    (-12) bprel mread32
+    mread32
+    (-4)
+    iadd
+    mwrite32
+
+    (-12) bprel mread32
+    mread32
+    4
+    iadd
+    (-12) bprel mread32
+    4
+    iadd
+    mread32
+    (-12) bprel mread32
+    8
+    iadd
+    mread32
+    (-12) bprel mread32
+    mread32
+    mwrite32
+    setsbp
+    setstp
+    jmp

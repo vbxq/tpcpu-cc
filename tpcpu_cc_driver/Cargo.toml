@@ -1,0 +1,21 @@
+[package]
+name = "tpcpu_cc_driver"
+version.workspace = true
+edition.workspace = true
+description = "TPCPU C compiler driver"
+
+[dependencies]
+c32_backend_tpcpu = { path = "../c32_backend_tpcpu" }
+c32_diagnostics = { path = "../c32_diagnostics" }
+c32_frontend_clang = { path = "../c32_frontend_clang" }
+c32_libc_tpcpu = { path = "../c32_libc_tpcpu" }
+c32_ir = { path = "../c32_ir" }
+c32_ir_print = { path = "../c32_ir_print" }
+c32_lowering = { path = "../c32_lowering" }
+c32_runtime_tpcpu_min = { path = "../c32_runtime_tpcpu_min" }
+anyhow = "1.0"
+clap = { version = "4.0", features = ["derive"] }
+
+[[bin]]
+name = "tpcpu-cc"
+path = "src/main.rs"

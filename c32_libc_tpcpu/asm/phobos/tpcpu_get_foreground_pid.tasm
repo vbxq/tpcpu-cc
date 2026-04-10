@@ -1,0 +1,7 @@
+// unsigned int tpcpu_get_foreground_pid(void)
+// Phobos: syscall 0x402 -- get PID of the foreground process.
+// ABI: 0-param non-void -> return slot at bprel(-12).
+tpcpu_get_foreground_pid:
+    0x402 syscall
+    (-12) bprel mwrite32
+    ret

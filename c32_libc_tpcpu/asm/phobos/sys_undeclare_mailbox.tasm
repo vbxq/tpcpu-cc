@@ -1,0 +1,6 @@
+// void sys_undeclare_mailbox(void)
+// Phobos: syscall 0x208 stop accepting mail.
+// ABI: 0-param void -> no stack manipulation needed.
+__sys_undeclare_mailbox:
+    0x208 syscall
+    ret

@@ -1,0 +1,8 @@
+// unsigned int tpcpu_claim_foreground(void)
+// Phobos: syscall 0x400 -- claim foreground (keyboard input).
+// Returns: result code from kernel.
+// ABI: 0-param non-void -> return slot at bprel(-12).
+tpcpu_claim_foreground:
+    0x400 syscall
+    (-12) bprel mwrite32
+    ret

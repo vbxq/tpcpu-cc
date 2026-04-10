@@ -1,0 +1,6 @@
+// unsigned __sys_fwritebytes(const char *path, unsigned offset, const void *buf, unsigned size)
+// Standalone: no filesystem. Always returns 0.
+// ABI: 4-param non-void -> return slot at bprel(-24).
+__sys_fwritebytes:
+    0 (-24) bprel mwrite32
+    ret

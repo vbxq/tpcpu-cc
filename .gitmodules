@@ -1,0 +1,6 @@
+[submodule "vendor/TPCPU"]
+	path = vendor/TPCPU
+	url = https://codeberg.org/gek/TPCPU
+[submodule "examples/ports/lua54"]
+	path = examples/ports/lua54
+	url = git@github.com:vbxq/lua-tpcpu.git

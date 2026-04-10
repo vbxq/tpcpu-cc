@@ -1,0 +1,6 @@
+// int __sys_fnew(const char *path)
+// Standalone: no filesystem. Always returns 0 (failure).
+// ABI: 1-param non-void -> return slot at bprel(-12).
+__sys_fnew:
+    0 (-12) bprel mwrite32
+    ret

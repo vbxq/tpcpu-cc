@@ -1,0 +1,7 @@
+// unsigned int tpcpu_time_micros(void)
+// Phobos: syscall 0x304 -- get time in microseconds.
+// ABI: 0-param non-void -> return slot at bprel(-12).
+tpcpu_time_micros:
+    0x304 syscall
+    (-12) bprel mwrite32
+    ret

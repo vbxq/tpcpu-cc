@@ -1,0 +1,10 @@
+// unsigned int __sys_spawn_task(const char *path)
+// Phobos: syscall 0x200 spawn task from file path.
+// Kernel reads path pointer from the user stack.
+// Returns: new task PID on success, 0 on failure.
+// ABI: 1-param non-void -> param at bprel(-12), return slot at bprel(-12).
+__sys_spawn_task:
+    (-12) bprel mread32
+    0x200 syscall
+    (-12) bprel mwrite32
+    ret

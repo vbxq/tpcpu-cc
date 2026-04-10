@@ -1,0 +1,6 @@
+// unsigned int sys_sendmail(unsigned int pid, void *msgptr, unsigned int msgsz)
+// Standalone stub: no IPC support, always returns 0.
+// ABI: 3-param non-void -> return slot at bprel(-20).
+__sys_sendmail:
+    0 (-20) bprel mwrite32
+    ret

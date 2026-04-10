@@ -1,0 +1,19 @@
+[workspace]
+resolver = "3"
+members = [
+    "c32_ir_base",
+    "c32_ir",
+    "c32_ir_builder",
+    "c32_ir_print",
+    "c32_backend_tpcpu",
+    "c32_libc_tpcpu",
+    "c32_runtime_tpcpu_min",
+    "c32_frontend_clang",
+    "c32_lowering",
+    "c32_diagnostics",
+    "tpcpu_cc_driver",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"

@@ -1,0 +1,13 @@
+// unsigned int __sys_get_dir_entry(const char *path, unsigned idx, char *buf, unsigned bufsz)
+// Phobos: syscall 0x251 get directory entry by index.
+// Kernel pops in order: bufsz (top), buf, idx, path (bottom).
+// Returns: string length written, or 0 on failure.
+// ABI: 4-param non-void -> params at bprel(-12..-24), return slot at bprel(-24).
+__sys_get_dir_entry:
+    (-24) bprel mread32
+    (-20) bprel mread32
+    (-16) bprel mread32
+    (-12) bprel mread32
+    0x251 syscall
+    (-24) bprel mwrite32
+    ret

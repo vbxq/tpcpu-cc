@@ -1,0 +1,6 @@
+// unsigned int tpcpu_getpid(void)
+// Standalone stub: single process, always returns 1.
+// ABI: 0-param non-void -> return slot at bprel(-12).
+tpcpu_getpid:
+    1 (-12) bprel mwrite32
+    ret

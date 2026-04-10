@@ -1,0 +1,13 @@
+[package]
+name = "c32_frontend_clang"
+version.workspace = true
+edition.workspace = true
+description = "C32 frontend: Clang AST parsing and preparation for lowering"
+
+[dependencies]
+clang-sys = { version = "1.0", features = ["libloading", "runtime", "clang_3_9", "clang_6_0", "clang_17_0"] }
+thiserror = "1.0"
+
+[features]
+default = ["clang-runtime"]
+clang-runtime = ["clang-sys/runtime"]

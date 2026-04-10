@@ -1,0 +1,4 @@
+// void sys_undeclare_mailbox(void)
+// Standalone stub: no-op.
+__sys_undeclare_mailbox:
+    ret

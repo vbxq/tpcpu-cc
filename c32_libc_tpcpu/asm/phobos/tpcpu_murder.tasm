@@ -1,0 +1,9 @@
+// unsigned int tpcpu_murder(unsigned int pid)
+// Phobos: syscall 0x201 -- kill a process by PID.
+// Returns: result code from kernel.
+// ABI: 1-param non-void -> param at bprel(-12), return slot at bprel(-12).
+tpcpu_murder:
+    (-12) bprel mread32
+    0x201 syscall
+    (-12) bprel mwrite32
+    ret

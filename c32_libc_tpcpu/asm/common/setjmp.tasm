@@ -1,0 +1,29 @@
+// int setjmp(jmp_buf env)
+// jmp_buf layout:
+//   [0] = resume stp (stack pointer after ret from setjmp)
+//   [1] = caller sbp
+//   [2] = resume pc
+// ABI: 1-param non-void -> env at bprel(-12), return slot at bprel(-12).
+setjmp:
+    getsbp
+    (-8)
+    iadd
+    (-12) bprel mread32
+    mwrite32
+
+    (-8) bprel mread32
+    (-12) bprel mread32
+    4
+    iadd
+    mwrite32
+
+    (-4) bprel mread32
+    (-12) bprel mread32
+    8
+    iadd
+    mwrite32
+
+    0
+    (-12) bprel
+    mwrite32
+    ret

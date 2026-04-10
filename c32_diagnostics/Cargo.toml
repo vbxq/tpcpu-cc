@@ -1,0 +1,4 @@
+[package]
+name = "c32_diagnostics"
+version.workspace = true
+edition.workspace = true

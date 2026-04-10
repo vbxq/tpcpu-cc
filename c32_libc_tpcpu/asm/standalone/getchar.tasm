@@ -1,0 +1,8 @@
+// int getchar(void)
+// Standalone: read one character via dev_int 2.
+// Returns the character code (0-255), or -1 if no input / EOF.
+// ABI: 0-param non-void → return slot at bprel(-12).
+getchar:
+    2 0 0 0 dev_int
+    (-12) bprel mwrite32
+    ret

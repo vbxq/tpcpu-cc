@@ -1,0 +1,6 @@
+// unsigned int tpcpu_stop_providing(void)
+// Standalone stub: no service providers, always returns 0.
+// ABI: 0-param non-void -> return slot at bprel(-12).
+tpcpu_stop_providing:
+    0 (-12) bprel mwrite32
+    ret

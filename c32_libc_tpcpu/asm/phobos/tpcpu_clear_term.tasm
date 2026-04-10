@@ -1,0 +1,6 @@
+// void tpcpu_clear_term(void)
+// Phobos: syscall 0x10A -- clear the terminal screen.
+// ABI: 0-param void -> no stack manipulation needed.
+tpcpu_clear_term:
+    0x10A syscall
+    ret

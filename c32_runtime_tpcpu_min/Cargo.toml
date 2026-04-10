@@ -1,0 +1,10 @@
+[package]
+name = "c32_runtime_tpcpu_min"
+version.workspace = true
+edition.workspace = true
+description = "Minimal TPCPU runtime/libc bundle for tpcpu-cc"
+
+[dependencies]
+c32_ir = { path = "../c32_ir" }
+c32_libc_tpcpu = { path = "../c32_libc_tpcpu" }
+

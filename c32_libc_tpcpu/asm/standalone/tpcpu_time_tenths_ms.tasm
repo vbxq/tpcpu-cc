@@ -1,0 +1,6 @@
+// unsigned int tpcpu_time_tenths_ms(void)
+// Standalone stub: no clock support, always returns 0.
+// ABI: 0-param non-void -> return slot at bprel(-12).
+tpcpu_time_tenths_ms:
+    0 (-12) bprel mwrite32
+    ret

@@ -1,0 +1,19 @@
+// unsigned strlen(const char *s)
+// Returns the number of bytes before the first NUL byte.
+// Platform-agnostic: mread8 loop.
+// ABI: 1-param non-void -> return slot at bprel(-12) (overlaps param s).
+//   bprel(-12) = s / return
+strlen:
+    0
+strlen_loop:
+    (-12) bprel mread32
+    mread8
+    strlen_done jz
+    (-12) bprel mread32
+    incr
+    (-12) bprel mwrite32
+    incr
+    strlen_loop jmp
+strlen_done:
+    (-12) bprel mwrite32
+    ret

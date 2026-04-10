@@ -1,0 +1,14 @@
+// void *memcpy(void *dst, const void *src, unsigned n)
+// Standalone: uses native blkcpy instruction.
+// Returns dst.
+// IMPORTANT:blkcpy does NOT copy if src and dst overlap (silent no-op).
+// ABI: 3-param → return slot at bprel(-20) (overlaps param n).
+//   bprel(-12) = dst, bprel(-16) = src, bprel(-20) = n / return.
+__c32__rt.memcpy:
+    (-12) bprel mread32
+    (-16) bprel mread32
+    (-20) bprel mread32
+    blkcpy
+    (-12) bprel mread32
+    (-20) bprel mwrite32
+    ret

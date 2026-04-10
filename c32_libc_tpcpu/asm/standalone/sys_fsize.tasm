@@ -1,0 +1,6 @@
+// unsigned __sys_fsize(const char *path)
+// Standalone: no filesystem. Always returns 0.
+// ABI: 1-param non-void -> return slot at bprel(-12).
+__sys_fsize:
+    0 (-12) bprel mwrite32
+    ret

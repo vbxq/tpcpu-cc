@@ -1,0 +1,10 @@
+// int putchar(int c)
+// Phobos user-mode: output character via syscall 0x101.
+// The kernel pops the character from the user stack.
+// ABI: 1-param non-void -> param at bprel(-12), return slot at bprel(-12).
+putchar:
+    (-12) bprel mread32
+    dup
+    0x101 syscall
+    (-12) bprel mwrite32
+    ret

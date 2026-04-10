@@ -1,0 +1,5 @@
+// void abort(void)
+// Standalone: immediate termination via hlt.
+// No code after abort() is ever executed.
+abort:
+    hlt
