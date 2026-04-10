@@ -3,6 +3,7 @@
 mod cmd_new;
 mod commands;
 mod commands_run;
+mod embedded;
 mod legacy;
 mod libc_deps;
 mod progress;

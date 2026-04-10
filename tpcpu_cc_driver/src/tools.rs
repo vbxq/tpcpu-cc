@@ -81,6 +81,15 @@ pub(crate) fn find_vendor_file(relative: &str) -> Result<PathBuf> {
     if cwd.exists() {
         return Ok(cwd);
     }
+    // Fallback: extract embedded files to the data directory and look there.
+    if let Ok(data_dir) = crate::embedded::ensure_data_dir() {
+        let candidate = relative
+            .split('/')
+            .fold(data_dir, |acc, part| acc.join(part));
+        if candidate.exists() {
+            return Ok(candidate);
+        }
+    }
     bail!("could not find {}", relative);
 }
 
@@ -106,6 +115,13 @@ pub(crate) fn find_libc_dir() -> Option<PathBuf> {
     let cwd = Path::new("libc");
     if cwd.join("stdio.c").exists() {
         return Some(std::fs::canonicalize(cwd).unwrap_or_else(|_| cwd.to_path_buf()));
+    }
+    // Fallback: extract embedded files to the data directory and look there.
+    if let Ok(data_dir) = crate::embedded::ensure_data_dir() {
+        let candidate = data_dir.join("libc");
+        if candidate.join("stdio.c").exists() {
+            return Some(candidate);
+        }
     }
     None
 }

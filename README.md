@@ -218,6 +218,39 @@ cd examples/ports/lua54 && make install && make phobos
 # in Phobos: lua -i -v
 ```
 
+## Libc and include headers
+
+The C standard library lives in `libc/` (`.c` source files compiled as part of
+each program) and `include/` (`.h` headers).
+
+**When building from source** (`cargo install --path tpcpu_cc_driver` from the
+repo root), the compiler finds these directories relative to the workspace root
+automatically.
+
+**When installed as a standalone binary**, the compiler embeds `libc/`,
+`include/`, and the required vendor files at compile time and extracts them to
+the platform data directory on first use:
+
+| Platform | Default location                                       |
+|----------|--------------------------------------------------------|
+| Linux    | `$XDG_DATA_HOME/tpcpu-cc` -> `~/.local/share/tpcpu-cc` |
+| macOS    | `~/Library/Application Support/tpcpu-cc`               |
+| Windows  | `%LOCALAPPDATA%\tpcpu-cc`                              |
+
+Windows and macOS support haven't been tested yet.
+
+**To modify the libc** (e.g. add a new function), edit the files in `libc/` or
+`include/` in the repository, then reinstall with `cargo install --path
+tpcpu_cc_driver`.  The updated files are re-embedded into the binary.
+
+**Environment variable overrides** (take precedence over auto-detection):
+
+| Variable | Effect |
+|----------|--------|
+| `TPCPU_CC_LIBC=<path>` | Use this directory as the libc source root |
+| `TPCPU_CC_INCLUDE=<path>` | Use this directory as the include root |
+| `TPCPU_CC_DATA_DIR=<path>` | Override the entire data directory |
+
 ## Testing
 
 ```sh

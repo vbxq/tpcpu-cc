@@ -156,5 +156,12 @@ pub(crate) fn add_default_include_path(config: &mut FrontendConfig) {
     let cwd_include = std::path::Path::new("include");
     if cwd_include.join("tpcpu.h").exists() {
         config.add_include("include");
+        return;
+    }
+    if let Ok(data_dir) = crate::embedded::ensure_data_dir() {
+        let candidate = data_dir.join("include");
+        if candidate.join("tpcpu.h").exists() {
+            config.add_include(candidate.to_string_lossy().to_string());
+        }
     }
 }
